@@ -29,7 +29,20 @@
         claude = ./claude.nix;
         yazi = import ./yazi.nix toolkits;
         ghostty = ./ghostty.nix;
+        hyprland = ./hyprland.nix;
       };
+
+      # The fonts the modules ask for by name; the machine installs them (fonts.packages)
+      packages = each (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          ioskeley = pkgs.callPackage ./fonts/ioskeley.nix { };
+          lxgw-wenkai-mono = pkgs.callPackage ./fonts/lxgw-wenkai-mono.nix { };
+        }
+      );
 
       # What tests/ runs: the modules in the home of no one in particular
       homeConfigurations = nixpkgs.lib.listToAttrs (
@@ -49,7 +62,8 @@
                 home.homeDirectory = if nixpkgs.lib.hasSuffix "darwin" system then "/Users/test" else "/home/test";
                 home.stateVersion = "26.05";
               }
-            ];
+            ]
+            ++ nixpkgs.lib.optional (nixpkgs.lib.hasSuffix "linux" system) ./hyprland.nix;
           };
         }) systems
       );

@@ -1,6 +1,11 @@
-# Ghostty, the terminal. The program comes from elsewhere (on a Mac, its own installer), and which
-# shell it starts is the machine's: settings.command.
-{ config, lib, ... }:
+# Ghostty, the terminal. On a Mac the program comes from its own installer, elsewhere from nixpkgs;
+# which shell it starts is the machine's: settings.command.
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   options.dotfiles.checkout = lib.mkOption {
     type = lib.types.str;
@@ -10,19 +15,20 @@
   config = {
     programs.ghostty = {
       enable = true;
-      package = lib.mkDefault null;
+      package = lib.mkDefault (if pkgs.stdenv.hostPlatform.isDarwin then null else pkgs.ghostty);
       # Ghostty brings its shell integration into the shell it starts
       enableBashIntegration = false;
       enableZshIntegration = false;
       enableFishIntegration = false;
       settings = {
-        # The monospace font, installed by the machine (fonts.packages): Ioskeley Mono's Term build,
-        # whose ambiguous-width characters take one cell. Nerd Font icons come built into Ghostty
+        # The monospace font, this flake's ioskeley, installed by the machine (fonts.packages): Ioskeley
+        # Mono's Term build, whose ambiguous-width characters take one cell. Nerd Font icons come built
+        # into Ghostty
         font-family = "Ioskeley Mono Term";
         font-size = 11;
         # Han characters, CJK punctuation and full-width forms in a Simplified Chinese font: left to
         # the system's fallback a Mac may pick a Japanese one, and some characters take Japanese
-        # forms. LXGW WenKai, a kai (brush) style, installed by the machine too; Ghostty sizes it to
+        # forms. LXGW WenKai, a kai (brush) style, this flake's lxgw-wenkai-mono, installed by the machine too; Ghostty sizes it to
         # the primary font's cells (since 1.2)
         font-codepoint-map = map (r: "${r}=LXGW WenKai Mono") [
           "U+4E00-U+9FFF"

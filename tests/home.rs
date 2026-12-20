@@ -44,3 +44,24 @@ fn git_names_no_one() {
         "git.nix sets {user}: leave user.name and user.email to the flake that uses it"
     );
 }
+
+// 测试只在一种机器上跑，构建的也只是这台机器的 home；另一个平台的至少要能求值（Linux 上
+// Ghostty 的 systemd 服务曾在这里出错而没人发现）
+#[test]
+fn the_home_of_every_platform_evaluates() {
+    for system in ["aarch64-darwin", "x86_64-linux"] {
+        let o = Command::new("nix")
+            .args(["eval", "--raw"])
+            .arg(format!(
+                "{ROOT}#homeConfigurations.test-{system}.activationPackage.drvPath"
+            ))
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        assert!(
+            o.status.success(),
+            "{system}: {}",
+            String::from_utf8_lossy(&o.stderr)
+        );
+    }
+}

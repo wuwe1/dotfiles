@@ -1,0 +1,27 @@
+* {
+  font-family: 'Ioskeley Mono Term', 'LXGW WenKai Mono';
+  font-size: 13px;
+}
+
+window#waybar {
+  background: rgba(30, 30, 46, 0.85);
+  color: #cdd6f4;
+}
+
+#workspaces button {
+  padding: 0 8px;
+  color: #6c7086;
+}
+
+#workspaces button.active {
+  color: #cdd6f4;
+  border-bottom: 2px solid #89b4fa;
+}
+
+#clock,
+#custom-proxy,
+#pulseaudio,
+#network,
+#tray {
+  padding: 0 10px;
+}
