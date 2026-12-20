@@ -27,4 +27,11 @@ in
     tag = "v0.13.0";
     hash = "sha256-eV7Ur/mQdD7X5rk3MNDKn+If/b/e72tuX1P+AM25z6I=";
   };
+}
+# 0.13 names its desktop file org.neovim.nvim.desktop; nixpkgs' wrapper, made for 0.12, edits
+# nvim.desktop on Linux and fails without it
+// pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+  postInstall = (old.postInstall or "") + ''
+    ln -s org.neovim.nvim.desktop $out/share/applications/nvim.desktop
+  '';
 })
