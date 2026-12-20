@@ -1,0 +1,54 @@
+{
+  description = "dotfiles: one person's editor, shell and desktop, for any machine";
+  # A flake that uses these modules makes them follow its own nixpkgs and home-manager
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/c555305170f8bdcc9d420912c04cdf3d6d61d08c";
+  inputs.home-manager.url = "github:nix-community/home-manager/f06f91ad43ac40f9919a32d671feff3777260870";
+  inputs.home-manager.inputs.nixpkgs.follows = "nixpkgs";
+  outputs =
+    { nixpkgs, home-manager, ... }:
+    let
+      systems = [
+        "aarch64-darwin"
+        "x86_64-linux"
+      ];
+      each = nixpkgs.lib.genAttrs systems;
+    in
+    {
+      homeManagerModules.nvim = ./nvim.nix;
+
+      # What tests/ runs: the modules in the home of no one in particular
+      homeConfigurations = nixpkgs.lib.listToAttrs (
+        map (system: {
+          name = "test-${system}";
+          value = home-manager.lib.homeManagerConfiguration {
+            pkgs = nixpkgs.legacyPackages.${system};
+            modules = [
+              ./nvim.nix
+              {
+                home.username = "test";
+                home.homeDirectory = if nixpkgs.lib.hasSuffix "darwin" system then "/Users/test" else "/home/test";
+                home.stateVersion = "26.05";
+              }
+            ];
+          };
+        }) systems
+      );
+
+      devShells = each (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          default = pkgs.mkShell {
+            packages = [
+              pkgs.cargo
+              pkgs.rustc
+              pkgs.rustfmt
+              pkgs.clippy
+            ];
+          };
+        }
+      );
+    };
+}

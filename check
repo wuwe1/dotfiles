@@ -1,0 +1,8 @@
+#!/bin/sh
+# What every commit runs (git config core.hooksPath .githooks)
+set -eu
+cd "$(dirname "$0")"
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
