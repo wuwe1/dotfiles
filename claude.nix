@@ -1,5 +1,7 @@
 # Claude Code's instructions for every project, and the skills written here. The program installs
-# and updates itself (in ~/.local/bin), so no package; its settings.json it rewrites itself.
+# and updates itself (in ~/.local/bin), so no package. claude/settings.json is where its settings
+# start: Claude Code rewrites that file itself (/model, /config, /plugin), so a machine copies this
+# one in where there is none, and does not link it.
 { lib, ... }:
 {
   programs.claude-code = {
