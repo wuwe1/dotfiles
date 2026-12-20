@@ -65,3 +65,22 @@ fn the_home_of_every_platform_evaluates() {
         );
     }
 }
+
+// 颜色只在一处设定：终端的主题。herdr 只用终端的 16 色绘制，不带自己的颜色
+#[test]
+fn herdr_draws_with_the_terminals_colors() {
+    let o = Command::new("nix")
+        .args(["eval", "--json"])
+        .arg(format!(
+            "{ROOT}#homeConfigurations.test-{}.config.dotfiles.herdr.settings.theme",
+            system()
+        ))
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(
+        String::from_utf8_lossy(&o.stdout).trim(),
+        r#"{"name":"terminal"}"#,
+        "herdr's [theme] is name = \"terminal\" and nothing else: draw with one of the 16 terminal colors, never a color of its own"
+    );
+}

@@ -30,6 +30,7 @@
         yazi = import ./yazi.nix toolkits;
         ghostty = ./ghostty.nix;
         hyprland = ./hyprland.nix;
+        herdr = ./herdr.nix;
       };
 
       # The fonts the modules ask for by name; the machine installs them (fonts.packages)
@@ -57,6 +58,7 @@
               ./claude.nix
               (import ./yazi.nix toolkits)
               ./ghostty.nix
+              ./herdr.nix
               {
                 home.username = "test";
                 home.homeDirectory = if nixpkgs.lib.hasSuffix "darwin" system then "/Users/test" else "/home/test";
