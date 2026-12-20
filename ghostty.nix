@@ -20,7 +20,11 @@
         # whose ambiguous-width characters take one cell. Nerd Font icons come built into Ghostty
         font-family = "Ioskeley Mono Term";
         font-size = 11;
-        font-codepoint-map = map (r: "${r}=PingFang SC") [
+        # Han characters, CJK punctuation and full-width forms in a Simplified Chinese font: left to
+        # the system's fallback a Mac may pick a Japanese one, and some characters take Japanese
+        # forms. LXGW WenKai, a kai (brush) style, installed by the machine too; Ghostty sizes it to
+        # the primary font's cells (since 1.2)
+        font-codepoint-map = map (r: "${r}=LXGW WenKai Mono") [
           "U+4E00-U+9FFF"
           "U+3000-U+303F"
           "U+FF00-U+FFEF"
