@@ -4,6 +4,8 @@
 # one in where there is none, and does not link it.
 { lib, ... }:
 {
+  # Codex works by the same instructions
+  home.file.".codex/AGENTS.md".source = ./claude/CLAUDE.md;
   programs.claude-code = {
     enable = true;
     package = lib.mkDefault null;
