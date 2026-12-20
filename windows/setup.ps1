@@ -169,7 +169,20 @@ if (Test-Path -LiteralPath $palette) {
     '✓ Command Palette on Alt+Space'
 } else { '! Command Palette has not run: log in, and run this again' }
 
-# --- Windhawk: each installed mod of windhawk/mods/<id>.json has its settings
+# --- Windhawk: kept out of the network and ssh daemons, and each installed mod of
+# windhawk/mods/<id>.json has its settings
+
+# Its engine goes into every process, and a mod's settings changing crashed the Go programs it was
+# in (tailscaled and sing-box, 0xc0000005): the PC fell off the network. The mods only change what
+# a person sees. The engine reads this when Windhawk starts; restarting it unloads the engine from
+# every process, which crashes tailscaled once more (its service starts it again)
+$engine = 'HKLM:\SOFTWARE\Windhawk\Engine\Settings'
+$exclude = 'tailscaled.exe|tailscale-ipn.exe|sshd.exe|sing-box.exe'
+if ((Test-Path -LiteralPath $engine) -and (Get-Item -LiteralPath $engine).GetValue('Exclude') -ne $exclude) {
+    Set-ItemProperty $engine Exclude $exclude
+    Restart-Service Windhawk
+    '✓ Windhawk kept out of the network and ssh daemons'
+}
 
 foreach ($f in Get-ChildItem -LiteralPath "$PSScriptRoot\windhawk\mods" -Filter *.json) {
     $key = "HKLM:\SOFTWARE\Windhawk\Engine\Mods\$($f.BaseName)"
