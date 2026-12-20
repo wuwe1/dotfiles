@@ -1,0 +1,8 @@
+#!/bin/sh
+# The message being written, by the same patterns ./check uses
+private=${DOTFILES_PRIVATE:-${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/private}
+[ -s "$private" ] || exit 0
+if grep -i -n -F -f "$private" "$1" >&2; then
+  echo "who or where in the commit message, above" >&2
+  exit 1
+fi

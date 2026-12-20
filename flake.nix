@@ -66,6 +66,7 @@
               pkgs.rustc
               pkgs.rustfmt
               pkgs.clippy
+              pkgs.gitleaks # ./check
             ];
           };
         }

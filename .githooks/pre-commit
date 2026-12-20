@@ -1,2 +1,4 @@
 #!/bin/sh
-exec "$(git rev-parse --show-toplevel)/check"
+# ./check needs the devShell's tools (gitleaks, cargo)
+root=$(git rev-parse --show-toplevel)
+exec nix develop --quiet "$root" -c "$root/check"

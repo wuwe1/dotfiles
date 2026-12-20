@@ -5,4 +5,28 @@ cd "$(dirname "$0")"
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
 cargo fmt --check
 cargo clippy --locked --all-targets -- -D warnings
+
+# This repository is public with its history. Secrets: gitleaks, over every commit and what is staged.
+# Who and where: the patterns the machine repository writes to ~/.config/dotfiles/private, kept out
+# of here, looked for in the files, in every commit (authors, messages, changes) and in what is staged.
+gitleaks git --no-banner --redact --log-level warn .
+gitleaks git --no-banner --redact --log-level warn --staged .
+private=${DOTFILES_PRIVATE:-${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/private}
+if [ -s "$private" ]; then
+  found=$(
+    {
+      git grep -I -i -n -F -f "$private" || true
+      git log --all -p --format='commit %h%n%an <%ae> %cn <%ce>%n%B' | grep -i -n -F -f "$private" | sed 's/^/history:/' || true
+      git diff --cached | grep -i -n -F -f "$private" | sed 's/^/staged:/' || true
+    } | cut -c1-200
+  )
+  if [ -n "$found" ]; then
+    printf '%s\n' "$found" >&2
+    echo "who or where, above: write it without the name, address or path (patterns: $private)" >&2
+    exit 1
+  fi
+else
+  echo "check: no $private, so names and addresses are not checked" >&2
+fi
+
 cargo test --locked
