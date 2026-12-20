@@ -40,7 +40,28 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "toolkits": "toolkits"
+      }
+    },
+    "toolkits": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797341816,
+        "narHash": "sha256-zcz8nfxi647pmqPXpzCQohFe9M1znkI8Vmb5E94g73U=",
+        "owner": "wuwe1",
+        "repo": "toolkits",
+        "rev": "72471e7a5ced286033400b25200f30c1669b1f38",
+        "type": "github"
+      },
+      "original": {
+        "owner": "wuwe1",
+        "repo": "toolkits",
+        "type": "github"
       }
     }
   },

@@ -4,8 +4,16 @@
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/c555305170f8bdcc9d420912c04cdf3d6d61d08c";
   inputs.home-manager.url = "github:nix-community/home-manager/f06f91ad43ac40f9919a32d671feff3777260870";
   inputs.home-manager.inputs.nixpkgs.follows = "nixpkgs";
+  # Tools fit for anyone (github.com/wuwe1/toolkits): yazi's Quick Look
+  inputs.toolkits.url = "github:wuwe1/toolkits";
+  inputs.toolkits.inputs.nixpkgs.follows = "nixpkgs";
   outputs =
-    { nixpkgs, home-manager, ... }:
+    {
+      nixpkgs,
+      home-manager,
+      toolkits,
+      ...
+    }:
     let
       systems = [
         "aarch64-darwin"
@@ -19,6 +27,8 @@
         shell = ./shell.nix;
         git = ./git.nix;
         claude = ./claude.nix;
+        yazi = import ./yazi.nix toolkits;
+        ghostty = ./ghostty.nix;
       };
 
       # What tests/ runs: the modules in the home of no one in particular
@@ -32,6 +42,8 @@
               ./shell.nix
               ./git.nix
               ./claude.nix
+              (import ./yazi.nix toolkits)
+              ./ghostty.nix
               {
                 home.username = "test";
                 home.homeDirectory = if nixpkgs.lib.hasSuffix "darwin" system then "/Users/test" else "/home/test";

@@ -7,6 +7,7 @@ publish = false
 
 [dev-dependencies]
 hex = "0.4"
+regex = "1"
 serde_json = { version = "1", features = ["preserve_order"] }
 sha2 = "0.10"
 tempfile = "3"
