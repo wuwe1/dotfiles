@@ -14,7 +14,12 @@
       each = nixpkgs.lib.genAttrs systems;
     in
     {
-      homeManagerModules.nvim = ./nvim.nix;
+      homeManagerModules = {
+        nvim = ./nvim.nix;
+        shell = ./shell.nix;
+        git = ./git.nix;
+        claude = ./claude.nix;
+      };
 
       # What tests/ runs: the modules in the home of no one in particular
       homeConfigurations = nixpkgs.lib.listToAttrs (
@@ -24,6 +29,9 @@
             pkgs = nixpkgs.legacyPackages.${system};
             modules = [
               ./nvim.nix
+              ./shell.nix
+              ./git.nix
+              ./claude.nix
               {
                 home.username = "test";
                 home.homeDirectory = if nixpkgs.lib.hasSuffix "darwin" system then "/Users/test" else "/home/test";
