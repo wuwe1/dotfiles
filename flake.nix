@@ -83,6 +83,7 @@
               pkgs.rustfmt
               pkgs.clippy
               pkgs.gitleaks # ./check
+              pkgs.powershell # tests/windows.rs parses windows/*.ps1
             ];
           };
         }

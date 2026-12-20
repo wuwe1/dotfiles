@@ -1,0 +1,50 @@
+{
+  "global": {
+    "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+    "theme": "system"
+  },
+  "defaults": {
+    "colorScheme": {
+      "light": "Rosé Pine Dawn",
+      "dark": "One Half Dark"
+    },
+    "font": {
+      "face": "CaskaydiaCove NF",
+      "size": 9
+    },
+    "opacity": 92,
+    "padding": "12",
+    "useAcrylic": true
+  },
+  "schemes": [
+    {
+      "name": "Rosé Pine Dawn",
+      "background": "#FAF4ED",
+      "foreground": "#575279",
+      "cursorColor": "#575279",
+      "selectionBackground": "#DFDAD9",
+      "black": "#F2E9E1",
+      "red": "#B4637A",
+      "green": "#286983",
+      "yellow": "#EA9D34",
+      "blue": "#56949F",
+      "purple": "#907AA9",
+      "cyan": "#D7827E",
+      "white": "#575279",
+      "brightBlack": "#9893A5",
+      "brightRed": "#B4637A",
+      "brightGreen": "#286983",
+      "brightYellow": "#EA9D34",
+      "brightBlue": "#56949F",
+      "brightPurple": "#907AA9",
+      "brightCyan": "#D7827E",
+      "brightWhite": "#575279"
+    }
+  ],
+  "profiles": {
+    "Ubuntu": {
+      "font": null,
+      "colorScheme": null
+    }
+  }
+}
